@@ -42,7 +42,6 @@
 | `/game snow deny` | 拒绝打雪仗请求 | `torosamygame.snow.use` |
 | `/game snow cancel` | 取消自己发出的打雪仗请求 | `torosamygame.snow.use` |
 | `/game reload` | 重载配置文件 | `torosamygame.admin` |
-| `/game test` | 调试：输出手中物品的名称、Lore、PDC 等物品信息 | `torosamygame.admin` |
 
 ## 权限
 
@@ -53,7 +52,7 @@
 | `torosamygame.rps.use` | 使用猜拳相关指令 | 未声明 |
 | `torosamygame.fish.use` | 使用钓鱼比赛相关指令 | 未声明 |
 | `torosamygame.snow.use` | 使用打雪仗相关指令 | 未声明 |
-| `torosamygame.admin` | 使用 `/game reload` 与 `/game test` | 未声明 |
+| `torosamygame.admin` | 使用 `/game reload` | 未声明 |
 
 ## 配置文件
 
@@ -108,6 +107,3 @@ snow-lose-commands:
 
 **Q：猜拳时关闭界面会怎样？**
 任意一方关闭 GUI 会直接取消本局，双方都会收到提示。
-
-**Q：`/game test` 有什么用？**
-用于调试，读取手中物品的名称、Lore、附魔与 PersistentDataContainer 等信息并输出到聊天栏。
