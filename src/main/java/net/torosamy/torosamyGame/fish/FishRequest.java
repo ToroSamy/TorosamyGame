@@ -2,7 +2,6 @@ package net.torosamy.torosamyGame.fish;
 
 import net.torosamy.torosamyCore.request.BaseRequest;
 import net.torosamy.torosamyCore.utils.MessageUtil;
-import net.torosamy.torosamyGame.TorosamyGame;
 import net.torosamy.torosamyGame.utils.ConfigUtil;
 import org.bukkit.entity.Player;
 
@@ -12,32 +11,42 @@ public class FishRequest extends BaseRequest {
     }
 
     @Override
-    public void onTryToSendSame() {
+    public void onSend() {
+        String time = String.valueOf(this.timeoutSeconds);
+
+        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.fishSenderMessage.replace("%expired%", time)));
+        sender.sendMessage(MessageUtil.component(receiver,
+                ConfigUtil.langConfig.fishSenderCancelMessage,
+                ConfigUtil.langConfig.fishSenderCancelHover,
+                ConfigUtil.langConfig.fishSenderCancelCommand
+        ));
+
+        receiver.sendMessage(MessageUtil.component(sender, ConfigUtil.langConfig.fishReceiverMessage.replace("%expired%", time)));
+        receiver.sendMessage(MessageUtil.component(sender,
+                ConfigUtil.langConfig.fishReceiverAcceptMessage,
+                ConfigUtil.langConfig.fishReceiverAcceptHover,
+                ConfigUtil.langConfig.fishReceiverAcceptCommand
+        ));
+        receiver.sendMessage(MessageUtil.component(sender,
+                ConfigUtil.langConfig.fishReceiverDenyMessage,
+                ConfigUtil.langConfig.fishReceiverDenyHover,
+                ConfigUtil.langConfig.fishReceiverDenyCommand
+        ));
+    }
+
+    @Override
+    public void onReverseRequestRefused() {
         sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.fishRepeat));
     }
 
     @Override
-    public void onSend() {
-        String time = String.valueOf(this.timeoutSeconds);
+    public void onDuplicateRequestRefused() {
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.fishRepeat));
+    }
 
-        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.fishSenderMessage.replaceAll("%expired%", time)));
-        sender.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(receiver, ConfigUtil.langConfig.fishSenderCancelMessage),
-                MessageUtil.format(receiver, ConfigUtil.langConfig.fishSenderCancelHover),
-                MessageUtil.format(receiver, ConfigUtil.langConfig.fishSenderCancelCommand)
-        ));
-
-        receiver.sendMessage(MessageUtil.format(sender, ConfigUtil.langConfig.fishReceiverMessage.replaceAll("%expired%", time)));
-        receiver.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(sender, ConfigUtil.langConfig.fishReceiverAcceptMessage),
-                MessageUtil.format(sender, ConfigUtil.langConfig.fishReceiverAcceptHover),
-                MessageUtil.format(sender, ConfigUtil.langConfig.fishReceiverAcceptCommand)
-        ));
-        receiver.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(sender, ConfigUtil.langConfig.fishReceiverDenyMessage),
-                MessageUtil.format(sender, ConfigUtil.langConfig.fishReceiverDenyHover),
-                MessageUtil.format(sender, ConfigUtil.langConfig.fishReceiverDenyCommand)
-        ));
+    @Override
+    public void onSendSelf() {
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfError));
     }
 
     @Override
@@ -74,5 +83,14 @@ public class FishRequest extends BaseRequest {
     public void onDeny() {
         sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.fishSenderDeny));
         receiver.sendMessage(MessageUtil.component(sender,ConfigUtil.langConfig.fishReceiverDeny));
+    }
+
+    public Player getSender() {
+        return sender;
+    }
+
+
+    public Player getReceiver() {
+        return receiver;
     }
 }

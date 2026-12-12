@@ -51,7 +51,7 @@ public class RPSGame extends BukkitRunnable {
 
         RPSGame game = new RPSGame(sender, receiver);
 
-        game.runTaskTimer(TorosamyGame.instance, 0L, 20L);
+        game.runTaskTimer(TorosamyGame.getInstance(), 0L, 20L);
 
         GAMES.add(game);
         return game;
@@ -72,11 +72,11 @@ public class RPSGame extends BukkitRunnable {
     }
 
     public void openSenderGUI(Player player) {
-        player.openInventory(senderGUI.inventory);
+        player.openInventory(senderGUI.getInventory());
     }
 
     public void openReceiverGUI(Player player) {
-        player.openInventory(receiverGUI.inventory);
+        player.openInventory(receiverGUI.getInventory());
     }
 
     public void execute() {
@@ -100,17 +100,6 @@ public class RPSGame extends BukkitRunnable {
         }
     }
     
-    public RPSGameGUI getGameGUI(String name) {
-        if (senderGUI.owner.getName().equals(name)) {
-            return senderGUI;
-        }
-
-        if (receiverGUI.owner.getName().equals(name)) {
-            return receiverGUI;
-        }
-
-        return null;
-    }
 
     public Player getSender() {
         return senderGUI.owner;

@@ -32,7 +32,7 @@ public class SnowGame extends BukkitRunnable {
 
         SnowGame game = new SnowGame(receiver, sender);
 
-        game.runTaskTimer(TorosamyGame.instance, 0L, 20L);
+        game.runTaskTimer(TorosamyGame.getInstance(), 0L, 20L);
 
         TASKS.add(game);
         return true;
@@ -109,10 +109,10 @@ public class SnowGame extends BukkitRunnable {
             return;
         }
 
-        String message = ConfigUtil.langConfig.snowGamingInfo.replaceAll("%duration%", String.valueOf(this.second));
+        String message = ConfigUtil.langConfig.snowGamingInfo.replace("%duration%", String.valueOf(this.second));
 
-        this.sender.sendActionBar(MessageUtil.component(message.replaceAll("%score%", String.valueOf(senderScore))));
-        this.receiver.sendActionBar(MessageUtil.component(message.replaceAll("%score%", String.valueOf(receiverScore))));
+        this.sender.sendActionBar(MessageUtil.component(message.replace("%score%", String.valueOf(senderScore))));
+        this.receiver.sendActionBar(MessageUtil.component(message.replace("%score%", String.valueOf(receiverScore))));
 
         this.second--;
     }

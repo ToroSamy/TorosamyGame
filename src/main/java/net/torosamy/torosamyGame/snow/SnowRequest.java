@@ -2,7 +2,6 @@ package net.torosamy.torosamyGame.snow;
 
 import net.torosamy.torosamyCore.request.BaseRequest;
 import net.torosamy.torosamyCore.utils.MessageUtil;
-import net.torosamy.torosamyGame.TorosamyGame;
 import net.torosamy.torosamyGame.utils.ConfigUtil;
 import org.bukkit.entity.Player;
 
@@ -12,32 +11,42 @@ public class SnowRequest extends BaseRequest {
     }
 
     @Override
-    public void onTryToSendSame() {
+    public void onSend() {
+        String time = String.valueOf(this.timeoutSeconds);
+
+        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.snowSenderMessage.replace("%expired%", time)));
+        sender.sendMessage(MessageUtil.component(receiver,
+                ConfigUtil.langConfig.snowSenderCancelMessage,
+                ConfigUtil.langConfig.snowSenderCancelHover,
+                ConfigUtil.langConfig.snowSenderCancelCommand
+        ));
+
+        receiver.sendMessage(MessageUtil.component(sender, ConfigUtil.langConfig.snowReceiverMessage.replace("%expired%", time)));
+        receiver.sendMessage(MessageUtil.component(sender,
+                ConfigUtil.langConfig.snowReceiverAcceptMessage,
+                ConfigUtil.langConfig.snowReceiverAcceptHover,
+                ConfigUtil.langConfig.snowReceiverAcceptCommand
+        ));
+        receiver.sendMessage(MessageUtil.component(sender,
+                ConfigUtil.langConfig.snowReceiverDenyMessage,
+                ConfigUtil.langConfig.snowReceiverDenyHover,
+                ConfigUtil.langConfig.snowReceiverDenyCommand
+        ));
+    }
+
+    @Override
+    public void onReverseRequestRefused() {
         sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.snowRepeat));
     }
 
     @Override
-    public void onSend() {
-        String time = String.valueOf(this.timeoutSeconds);
+    public void onDuplicateRequestRefused() {
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.snowRepeat));
+    }
 
-        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.snowSenderMessage.replaceAll("%expired%", time)));
-        sender.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(receiver, ConfigUtil.langConfig.snowSenderCancelMessage),
-                MessageUtil.format(receiver, ConfigUtil.langConfig.snowSenderCancelHover),
-                MessageUtil.format(receiver, ConfigUtil.langConfig.snowSenderCancelCommand)
-        ));
-
-        receiver.sendMessage(MessageUtil.format(sender, ConfigUtil.langConfig.snowReceiverMessage.replaceAll("%expired%", time)));
-        receiver.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(sender, ConfigUtil.langConfig.snowReceiverAcceptMessage),
-                MessageUtil.format(sender, ConfigUtil.langConfig.snowReceiverAcceptHover),
-                MessageUtil.format(sender, ConfigUtil.langConfig.snowReceiverAcceptCommand)
-        ));
-        receiver.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(sender, ConfigUtil.langConfig.snowReceiverDenyMessage),
-                MessageUtil.format(sender, ConfigUtil.langConfig.snowReceiverDenyHover),
-                MessageUtil.format(sender, ConfigUtil.langConfig.snowReceiverDenyCommand)
-        ));
+    @Override
+    public void onSendSelf() {
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfError));
     }
 
     @Override
@@ -74,5 +83,14 @@ public class SnowRequest extends BaseRequest {
     public void onDeny() {
         sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.snowSenderDeny));
         receiver.sendMessage(MessageUtil.component(sender,ConfigUtil.langConfig.snowReceiverDeny));
+    }
+
+    public Player getSender() {
+        return sender;
+    }
+
+
+    public Player getReceiver() {
+        return receiver;
     }
 }

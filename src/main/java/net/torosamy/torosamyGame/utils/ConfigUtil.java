@@ -17,8 +17,8 @@ public class ConfigUtil {
 
     public static void initConfig() {
         configs.clear();
-        configs.add(new Config(mainConfig, new ConfigFile(TorosamyGame.instance, "config.yml")));
-        configs.add(new Config(langConfig, new ConfigFile(TorosamyGame.instance, "lang.yml")));
+        configs.add(new Config(mainConfig, new ConfigFile(TorosamyGame.getInstance(), "config.yml")));
+        configs.add(new Config(langConfig, new ConfigFile(TorosamyGame.getInstance(), "lang.yml")));
     }
 
     public static void reloadConfig() {

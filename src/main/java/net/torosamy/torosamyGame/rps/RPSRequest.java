@@ -2,7 +2,6 @@ package net.torosamy.torosamyGame.rps;
 
 import net.torosamy.torosamyCore.request.BaseRequest;
 import net.torosamy.torosamyCore.utils.MessageUtil;
-import net.torosamy.torosamyGame.TorosamyGame;
 import net.torosamy.torosamyGame.utils.ConfigUtil;
 import org.bukkit.entity.Player;
 
@@ -12,32 +11,42 @@ public class RPSRequest extends BaseRequest {
     }
 
     @Override
-    public void onTryToSendSame() {
+    public void onSend() {
+        String time = String.valueOf(this.timeoutSeconds);
+        
+        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.rpsSenderMessage.replace("%expired%", time)));
+        sender.sendMessage(MessageUtil.component(receiver,
+                ConfigUtil.langConfig.rpsSenderCancelMessage,
+                ConfigUtil.langConfig.rpsSenderCancelHover,
+                ConfigUtil.langConfig.rpsSenderCancelCommand
+        ));
+
+        receiver.sendMessage(MessageUtil.component(sender, ConfigUtil.langConfig.rpsReceiverMessage.replace("%expired%", time)));
+        receiver.sendMessage(MessageUtil.component(sender,
+                ConfigUtil.langConfig.rpsReceiverAcceptMessage,
+                ConfigUtil.langConfig.rpsReceiverAcceptHover,
+                ConfigUtil.langConfig.rpsReceiverAcceptCommand
+        ));
+        receiver.sendMessage(MessageUtil.component(sender,
+                ConfigUtil.langConfig.rpsReceiverDenyMessage,
+                ConfigUtil.langConfig.rpsReceiverDenyHover,
+                ConfigUtil.langConfig.rpsReceiverDenyCommand
+        ));
+    }
+
+    @Override
+    public void onReverseRequestRefused() {
         sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.rpsRepeat));
     }
 
     @Override
-    public void onSend() {
-        String time = String.valueOf(this.timeoutSeconds);
-        
-        sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.rpsSenderMessage.replaceAll("%expired%", time)));
-        sender.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(receiver, ConfigUtil.langConfig.rpsSenderCancelMessage),
-                MessageUtil.format(receiver, ConfigUtil.langConfig.rpsSenderCancelHover),
-                MessageUtil.format(receiver, ConfigUtil.langConfig.rpsSenderCancelCommand)
-        ));
+    public void onDuplicateRequestRefused() {
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.rpsRepeat));
+    }
 
-        receiver.sendMessage(MessageUtil.format(sender, ConfigUtil.langConfig.rpsReceiverMessage.replaceAll("%expired%", time)));
-        receiver.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(sender, ConfigUtil.langConfig.rpsReceiverAcceptMessage),
-                MessageUtil.format(sender, ConfigUtil.langConfig.rpsReceiverAcceptHover),
-                MessageUtil.format(sender, ConfigUtil.langConfig.rpsReceiverAcceptCommand)
-        ));
-        receiver.sendMessage(TorosamyGame.getComponent(
-                MessageUtil.format(sender, ConfigUtil.langConfig.rpsReceiverDenyMessage),
-                MessageUtil.format(sender, ConfigUtil.langConfig.rpsReceiverDenyHover),
-                MessageUtil.format(sender, ConfigUtil.langConfig.rpsReceiverDenyCommand)
-        ));
+    @Override
+    public void onSendSelf() {
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfError));
     }
 
     @Override
@@ -79,5 +88,14 @@ public class RPSRequest extends BaseRequest {
     public void onDeny() {
         sender.sendMessage(MessageUtil.component(receiver, ConfigUtil.langConfig.rpsSenderDeny));
         receiver.sendMessage(MessageUtil.component(sender,ConfigUtil.langConfig.rpsReceiverDeny));
+    }
+
+    public Player getSender() {
+        return sender;
+    }
+
+
+    public Player getReceiver() {
+        return receiver;
     }
 }

@@ -1,6 +1,5 @@
 package net.torosamy.torosamyGame.commands;
 
-import net.torosamy.torosamyCore.request.BaseRequest;
 import net.torosamy.torosamyCore.request.RequestManager;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyGame.rps.RPSRequest;
@@ -10,60 +9,55 @@ import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.Permission;
 
+import java.util.List;
+
 public class RPSCommands {
     @Command(value = "game rps send <player>")
     @Permission("torosamygame.rps.use")
     public void send(Player sender, @Argument("player")Player receiver) {
-        if (sender.getName().equals(receiver.getName())) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfError));
-            return;
-        }
-
-        RequestManager.getInstance().sendRequest(new RPSRequest(sender, receiver));
+        RequestManager.sendRequest(new RPSRequest(sender, receiver), false, false);
     }
 
     @Command(value = "game rps cancel")
     @Permission("torosamygame.rps.use")
     public void cancel(Player sender) {
-        RequestManager instance = RequestManager.getInstance();
+        List<RPSRequest> requests = RequestManager.getRequestsBySender(sender, RPSRequest.class);
 
-        RPSRequest request = instance.getRequestBySenderName(sender.getName(), RPSRequest.class);
-
-        if (request == null) {
+        if (requests.isEmpty()) {
             sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.rpsNotFound));
             return;
         }
 
-        instance.cancelRequest(request);
+        requests.forEach(it->RequestManager.cancelRequest(it.getReceiver().getName(), sender.getName(), RPSRequest.class));
     }
 
     @Command(value = "game rps accept")
     @Permission("torosamygame.rps.use")
     public void accept(Player receiver) {
-        RequestManager instance = RequestManager.getInstance();
+        List<RPSRequest> requests = RequestManager.getRequestsByReceiver(receiver, RPSRequest.class);
 
-        RPSRequest request = instance.getRequestByReceiverName(receiver.getName(), RPSRequest.class);
-
-        if (request == null) {
+        if (requests.isEmpty()) {
             receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.rpsNotFound));
             return;
         }
 
-        instance.acceptRequest(request);
+        RPSRequest request = requests.getFirst();
+
+        RequestManager.acceptRequest(receiver.getName(), request.getSender().getName(), RPSRequest.class);
     }
 
     @Command(value = "game rps deny")
     @Permission("torosamygame.rps.use")
     public void deny(Player receiver) {
-        RequestManager instance = RequestManager.getInstance();
+        List<RPSRequest> requests = RequestManager.getRequestsByReceiver(receiver, RPSRequest.class);
 
-        RPSRequest request = instance.getRequestByReceiverName(receiver.getName(), RPSRequest.class);
-
-        if (request == null) {
+        if (requests.isEmpty()) {
             receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.rpsNotFound));
             return;
         }
 
-        instance.denyRequest(request);
+        RPSRequest request = requests.getFirst();
+
+        RequestManager.denyRequest(receiver.getName(), request.getSender().getName(), RPSRequest.class);
     }
 }

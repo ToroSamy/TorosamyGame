@@ -33,7 +33,7 @@ public class FishGame extends BukkitRunnable {
 
         FishGame game = new FishGame(receiver, sender);
 
-        game.runTaskTimer(TorosamyGame.instance, 0L, 20L);
+        game.runTaskTimer(TorosamyGame.getInstance(), 0L, 20L);
 
         TASKS.add(game);
         return true;
@@ -110,10 +110,10 @@ public class FishGame extends BukkitRunnable {
             return;
         }
 
-        String message = ConfigUtil.langConfig.fishGamingInfo.replaceAll("%duration%", String.valueOf(this.second));
+        String message = ConfigUtil.langConfig.fishGamingInfo.replace("%duration%", String.valueOf(this.second));
 
-        this.sender.sendActionBar(MessageUtil.component(message.replaceAll("%score%", String.valueOf(senderScore))));
-        this.receiver.sendActionBar(MessageUtil.component(message.replaceAll("%score%", String.valueOf(receiverScore))));
+        this.sender.sendActionBar(MessageUtil.component(message.replace("%score%", String.valueOf(senderScore))));
+        this.receiver.sendActionBar(MessageUtil.component(message.replace("%score%", String.valueOf(receiverScore))));
 
         this.second--;
     }

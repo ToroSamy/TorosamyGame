@@ -9,7 +9,7 @@ import net.torosamy.torosamyGame.commands.RPSCommands;
 import net.torosamy.torosamyGame.commands.SnowCommands;
 
 public class CommandUtil {
-    private static final CommandManager commandManager = new CommandManager(TorosamyGame.instance);
+    private static final CommandManager commandManager = new CommandManager(TorosamyGame.getInstance());
     
     public static final AdminCommands ADMIN_COMMANDS = new AdminCommands();
     public static final RPSCommands RPS_COMMANDS = new RPSCommands();

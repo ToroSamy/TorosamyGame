@@ -9,60 +9,55 @@ import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.Permission;
 
+import java.util.List;
+
 public class FishCommands {
     @Command(value = "game fish send <player>")
     @Permission("torosamygame.fish.use")
     public void send(Player sender, @Argument("player")Player receiver) {
-        if (sender.getName().equals(receiver.getName())) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfError));
-            return;
-        }
-
-        RequestManager.getInstance().sendRequest(new FishRequest(sender, receiver));
+        RequestManager.sendRequest(new FishRequest(sender, receiver), false, false);
     }
 
     @Command(value = "game fish cancel")
     @Permission("torosamygame.fish.use")
     public void cancel(Player sender) {
-        RequestManager instance = RequestManager.getInstance();
+        List<FishRequest> requests = RequestManager.getRequestsBySender(sender, FishRequest.class);
 
-        FishRequest request = instance.getRequestBySenderName(sender.getName(), FishRequest.class);
-
-        if (request == null) {
+        if (requests.isEmpty()) {
             sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.fishNotFound));
             return;
         }
 
-        instance.cancelRequest(request);
+        requests.forEach(it->RequestManager.cancelRequest(it.getReceiver().getName(), sender.getName(), FishRequest.class));
     }
 
     @Command(value = "game fish accept")
     @Permission("torosamygame.fish.use")
     public void accept(Player receiver) {
-        RequestManager instance = RequestManager.getInstance();
+        List<FishRequest> requests = RequestManager.getRequestsByReceiver(receiver, FishRequest.class);
 
-        FishRequest request = instance.getRequestByReceiverName(receiver.getName(), FishRequest.class);
-
-        if (request == null) {
+        if (requests.isEmpty()) {
             receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.fishNotFound));
             return;
         }
 
-        instance.acceptRequest(request);
+        FishRequest request = requests.getFirst();
+
+        RequestManager.acceptRequest(receiver.getName(), request.getSender().getName(), FishRequest.class);
     }
 
     @Command(value = "game fish deny")
     @Permission("torosamygame.fish.use")
     public void deny(Player receiver) {
-        RequestManager instance = RequestManager.getInstance();
+        List<FishRequest> requests = RequestManager.getRequestsByReceiver(receiver, FishRequest.class);
 
-        FishRequest request = instance.getRequestByReceiverName(receiver.getName(), FishRequest.class);
-
-        if (request == null) {
+        if (requests.isEmpty()) {
             receiver.sendMessage(MessageUtil.component(ConfigUtil.langConfig.fishNotFound));
             return;
         }
 
-        instance.denyRequest(request);
+        FishRequest request = requests.getFirst();
+
+        RequestManager.denyRequest(receiver.getName(), request.getSender().getName(), FishRequest.class);
     }
 }
