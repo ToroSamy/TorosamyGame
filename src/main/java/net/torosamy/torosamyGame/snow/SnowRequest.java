@@ -46,7 +46,7 @@ public class SnowRequest extends BaseRequest {
 
     @Override
     public void onSendSelf() {
-        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.selfError));
+        sender.sendMessage(MessageUtil.component(MessageUtil.invalidTarget()));
     }
 
     @Override

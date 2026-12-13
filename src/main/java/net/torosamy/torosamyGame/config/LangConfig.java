@@ -3,7 +3,6 @@ package net.torosamy.torosamyGame.config;
 import net.torosamy.torosamyCore.config.IConfigManage;
 
 public class LangConfig implements IConfigManage {
-    public String selfError;
     public String reloadMessage;
     public String isGaming;
     
