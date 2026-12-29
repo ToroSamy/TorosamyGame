@@ -1,30 +1,32 @@
-rps-request-auto-cancel-second: 30
-rps-game-finish-second: 5
-rps-tie-commands:
-  - "[message] &b[服务器娘]&a平局"
-rps-win-commands:
-  - "[message] &b[服务器娘]&a你赢了"
-rps-lose-commands:
-  - "[message] &b[服务器娘]&a你输了"
+rps:
+  request-auto-cancel-second: 30
+  game-finish-second: 5
+  tie-commands:
+    - "[message] &b[服务器娘]&a平局"
+  win-commands:
+    - "[message] &b[服务器娘]&a你赢了"
+  lose-commands:
+    - "[message] &b[服务器娘]&a你输了"
     
-fish-request-auto-cancel-second: 30
-fish-game-finish-second: 60
-fish-tie-commands:
-  - "[message] &b[服务器娘]&a平局"
-fish-win-commands:
-  - "[message] &b[服务器娘]&a你赢了"
-fish-lose-commands:
-  - "[message] &b[服务器娘]&a你输了"
+fish:
+  request-auto-cancel-second: 30
+  game-finish-second: 60
+  tie-commands:
+    - "[message] &b[服务器娘]&a平局"
+  win-commands:
+    - "[message] &b[服务器娘]&a你赢了"
+  lose-commands:
+    - "[message] &b[服务器娘]&a你输了"
 
-
-snow-request-auto-cancel-second: 30
-snow-game-finish-second: 60
-snow-tie-commands:
-  - "[message] &b[服务器娘]&a平局"
-snow-win-commands:
-  - "[message] &b[服务器娘]&a你赢了"
-snow-lose-commands:
-  - "[message] &b[服务器娘]&a你输了"
+snow:
+  request-auto-cancel-second: 30
+  game-finish-second: 60
+  tie-commands:
+    - "[message] &b[服务器娘]&a平局"
+  win-commands:
+    - "[message] &b[服务器娘]&a你赢了"
+  lose-commands:
+    - "[message] &b[服务器娘]&a你输了"
 
 dropper:
   start-location:
@@ -46,3 +48,24 @@ dropper:
   cancel-commands:
     scripts:
       - '[message] &b[服务器娘]&a成功退出心跳水立方游戏挑战'
+
+parkour:
+  start-location:
+    x: 305.5
+    y: 150.0
+    z: -423.5
+    yaw: 0.0
+    pitch: 0.0
+    world: lobby
+  start-commands:
+    scripts:
+      - '[player] game parkour retry'
+  retry-commands:
+    scripts:
+      - '[action_bar] &a输入 &e/game parkour cancel &a可以退出游戏哦'
+  end-commands:
+    scripts:
+      - '[message] &b[服务器娘]&a恭喜用时&e %game-parkour_duration% &a秒完成跑路'
+  cancel-commands:
+    scripts:
+      - '[message] &b[服务器娘]&a成功退出跑酷挑战'

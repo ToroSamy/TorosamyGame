@@ -86,20 +86,20 @@ public class RPSGame extends BukkitRunnable {
 
         switch (result) {
             case TIE -> {
-                TorosamyCoreAPI.runScripts(senderGUI.owner, config.rpsTieCommands);
-                TorosamyCoreAPI.runScripts(receiverGUI.owner, config.rpsTieCommands);
+                TorosamyCoreAPI.runScripts(senderGUI.owner, config.rps.tieCommands);
+                TorosamyCoreAPI.runScripts(receiverGUI.owner, config.rps.tieCommands);
             }
             case WIN -> {
-                TorosamyCoreAPI.runScripts(senderGUI.owner, config.rpsWinCommands);
-                TorosamyCoreAPI.runScripts(receiverGUI.owner, config.rpsLoseCommands);
+                TorosamyCoreAPI.runScripts(senderGUI.owner, config.rps.winCommands);
+                TorosamyCoreAPI.runScripts(receiverGUI.owner, config.rps.loseCommands);
             }
             case LOSE -> {
-                TorosamyCoreAPI.runScripts(senderGUI.owner, config.rpsLoseCommands);
-                TorosamyCoreAPI.runScripts(receiverGUI.owner, config.rpsWinCommands);
+                TorosamyCoreAPI.runScripts(senderGUI.owner, config.rps.loseCommands);
+                TorosamyCoreAPI.runScripts(receiverGUI.owner, config.rps.winCommands);
             }
         }
     }
-    
+
 
     public Player getSender() {
         return senderGUI.owner;
@@ -127,7 +127,7 @@ public class RPSGame extends BukkitRunnable {
             return;
         }
 
-        if (this.counts >= ConfigUtil.mainConfig.rpsGameFinishSecond) {
+        if (this.counts >= ConfigUtil.mainConfig.rps.gameFinishSecond) {
             delete();
             execute();
 

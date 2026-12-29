@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 
 public class FishRequest extends BaseRequest {
     public FishRequest(Player sender, Player receiver) {
-        super(sender, receiver, ConfigUtil.mainConfig.fishRequestAutoCancelSecond);
+        super(sender, receiver, ConfigUtil.mainConfig.fish.requestAutoCancelSecond);
     }
 
     @Override

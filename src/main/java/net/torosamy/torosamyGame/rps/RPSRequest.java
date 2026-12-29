@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 
 public class RPSRequest extends BaseRequest {
     public RPSRequest(Player sender, Player receiver) {
-        super(sender, receiver, ConfigUtil.mainConfig.rpsRequestAutoCancelSecond);
+        super(sender, receiver, ConfigUtil.mainConfig.rps.requestAutoCancelSecond);
     }
 
     @Override

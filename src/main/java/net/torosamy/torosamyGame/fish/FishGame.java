@@ -22,7 +22,7 @@ public class FishGame extends BukkitRunnable {
 
     private final Player sender;
 
-    private int second = ConfigUtil.mainConfig.fishGameFinishSecond;
+    private int second = ConfigUtil.mainConfig.fish.gameFinishSecond;
 
     public static boolean startFishGame(Player receiver, Player sender) {
         for (FishGame task : TASKS) {
@@ -77,19 +77,19 @@ public class FishGame extends BukkitRunnable {
     private void execute() {
         Player winner = getWinner();
         if (winner == null) {
-            TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.fishTieCommands);
-            TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.fishTieCommands);
+            TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.fish.tieCommands);
+            TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.fish.tieCommands);
             return;
         }
         
         if (winner.getName().equals(sender.getName())) {
-            TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.fishWinCommands);
-            TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.fishLoseCommands);
+            TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.fish.winCommands);
+            TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.fish.loseCommands);
             return;
         }
 
-        TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.fishWinCommands);
-        TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.fishLoseCommands);
+        TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.fish.winCommands);
+        TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.fish.loseCommands);
     }
 
     public boolean isReceiver(String name) {

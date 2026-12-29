@@ -21,7 +21,7 @@ public class SnowGame extends BukkitRunnable {
 
     private final Player sender;
 
-    private int second = ConfigUtil.mainConfig.snowGameFinishSecond;
+    private int second = ConfigUtil.mainConfig.snow.gameFinishSecond;
 
     public static boolean startSnowGame(Player receiver, Player sender) {
         for (SnowGame task : TASKS) {
@@ -90,19 +90,19 @@ public class SnowGame extends BukkitRunnable {
     private void execute() {
         Player winner = getWinner();
         if (winner == null) {
-            TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.snowTieCommands);
-            TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.snowTieCommands);
+            TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.snow.tieCommands);
+            TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.snow.tieCommands);
             return;
         }
 
         if (winner.getName().equals(sender.getName())) {
-            TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.snowWinCommands);
-            TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.snowLoseCommands);
+            TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.snow.winCommands);
+            TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.snow.loseCommands);
             return;
         }
 
-        TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.snowWinCommands);
-        TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.snowLoseCommands);
+        TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.snow.winCommands);
+        TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.snow.loseCommands);
     }
 
     @Override

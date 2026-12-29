@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 
 public class SnowRequest extends BaseRequest {
     public SnowRequest(Player sender, Player receiver) {
-        super(sender, receiver, ConfigUtil.mainConfig.snowRequestAutoCancelSecond);
+        super(sender, receiver, ConfigUtil.mainConfig.snow.requestAutoCancelSecond);
     }
 
     @Override
