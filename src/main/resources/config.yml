@@ -51,10 +51,10 @@ dropper:
 
 parkour:
   start-location:
-    x: 305.5
-    y: 150.0
-    z: -423.5
-    yaw: 0.0
+    x: 234.5
+    y: 15.0
+    z: -603.5
+    yaw: -90.0
     pitch: 0.0
     world: lobby
   start-commands:
@@ -65,7 +65,7 @@ parkour:
       - '[action_bar] &a输入 &e/game parkour cancel &a可以退出游戏哦'
   end-commands:
     scripts:
-      - '[message] &b[服务器娘]&a恭喜用时&e %game-parkour_duration% &a秒完成跑路'
+      - '[message] &b[服务器娘]&a恭喜用时&e %game-parkour_duration% &a秒完成跑酷'
   cancel-commands:
     scripts:
       - '[message] &b[服务器娘]&a成功退出跑酷挑战'
