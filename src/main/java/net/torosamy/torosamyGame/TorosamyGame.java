@@ -3,6 +3,7 @@ package net.torosamy.torosamyGame;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import net.torosamy.torosamyGame.dropper.DropperHolder;
 import net.torosamy.torosamyGame.fish.FishHolder;
+import net.torosamy.torosamyGame.parkour.ParkourHolder;
 import net.torosamy.torosamyGame.snow.SnowHolder;
 import net.torosamy.torosamyGame.utils.CommandUtil;
 import net.torosamy.torosamyGame.utils.ConfigUtil;
@@ -19,6 +20,8 @@ public class TorosamyGame extends JavaPlugin {
 
     public static final DropperHolder DROPPER_HOLDER = new DropperHolder();
 
+    public static final ParkourHolder PARKOUR_HOLDER = new ParkourHolder();
+
     @Override
     public void onEnable() {
         instance = this;
@@ -30,6 +33,7 @@ public class TorosamyGame extends JavaPlugin {
         SNOW_HOLDER.register();
         FISH_HOLDER.register();
         DROPPER_HOLDER.register();
+        PARKOUR_HOLDER.register();
 
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&a插件 &eTorosamyGame &a成功开启喵~"));
     }
@@ -41,6 +45,7 @@ public class TorosamyGame extends JavaPlugin {
         SNOW_HOLDER.unregister();
         FISH_HOLDER.unregister();
         DROPPER_HOLDER.unregister();
+        PARKOUR_HOLDER.unregister();
         instance = null;
 
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c插件 &eTorosamyGame &c成功关闭喵~"));

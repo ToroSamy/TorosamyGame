@@ -77,4 +77,4 @@ snow-gaming-info: "&a打雪仗剩余 &e%duration%&a 秒结束.本场比赛你已
 
 dropper-game-not-found: "&b[服务器娘]&c尚未查询到对应的心跳水立方游戏比赛"
 parkour-game-not-found: "&b[服务器娘]&c尚未查询到对应的跑酷游戏比赛"
-parkour-start-location-update: "&b[服务器娘]&a本次跑酷挑战传送点已更新"
+parkour-start-location-update: "&b[服务器娘]&a本次跑酷挑战传送点已更新, 输入 &e/game parkour retry&a 回到复活点"
