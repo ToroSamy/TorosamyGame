@@ -78,4 +78,5 @@ public class LangConfig implements IConfigManage {
 
     public String dropperGameNotFound;
     public String parkourGameNotFound;
+    public String parkourStartLocationUpdate;
 }

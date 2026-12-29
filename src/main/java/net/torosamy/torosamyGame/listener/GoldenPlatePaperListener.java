@@ -26,5 +26,7 @@ public class GoldenPlatePaperListener implements Listener {
         }
 
         game.startLocation = block.getLocation();
+
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.parkourStartLocationUpdate));
     }
 }
