@@ -16,8 +16,6 @@ public class ParkourGame {
 
     public Location startLocation;
 
-    public boolean paused = false;
-
     public ParkourGame(Player player) {
         this.player = player;
         this.startTime = System.currentTimeMillis();

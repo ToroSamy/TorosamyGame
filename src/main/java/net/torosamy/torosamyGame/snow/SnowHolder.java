@@ -25,6 +25,11 @@ public class SnowHolder extends PlaceholderExpansion {
 
     @Override
     public @Nullable String onRequest(OfflinePlayer player, @NonNull String params) {
+        if (player == null) {
+            return null;
+        }
+
+
         SnowGame game = SnowGame.getSnowGame(player.getName());
         if (game == null) {
             return null;

@@ -25,6 +25,10 @@ public class FishHolder extends PlaceholderExpansion {
 
     @Override
     public @Nullable String onRequest(OfflinePlayer player, @NonNull String params) {
+        if (player == null) {
+            return null;
+        }
+
         FishGame game = FishGame.getFishGame(player.getName());
         if (game == null) {
             return null;

@@ -28,6 +28,10 @@ public class DropperHolder extends PlaceholderExpansion {
 
     @Override
     public @Nullable String onRequest(OfflinePlayer player, @NonNull String params) {
+        if (player == null) {
+            return null;
+        }
+
         DropperGame game = DropperGame.getGame(player.getName());
         if (game == null) {
             return null;
@@ -40,7 +44,7 @@ public class DropperHolder extends PlaceholderExpansion {
         if ("duration".equals(params)) {
             Duration duration = Duration.ofMillis(System.currentTimeMillis() - game.getStartTime());
 
-            return String.valueOf(duration.getSeconds() % 60);
+            return String.valueOf(duration.getSeconds());
         }
 
         return null;

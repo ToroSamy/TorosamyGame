@@ -13,6 +13,8 @@ public class CommandUtil {
     public static final FishCommands FISH_COMMANDS = new FishCommands();
     public static final SnowCommands SNOW_COMMANDS = new SnowCommands();
     public static final DropperCommands DROPPER_COMMANDS = new DropperCommands();
+    public static final ParkourCommands PARKOUR_COMMANDS = new ParkourCommands();
+
 
     public static void registerCommand() {
         commandManager.annotationParser.parse(ADMIN_COMMANDS);
@@ -20,5 +22,6 @@ public class CommandUtil {
         commandManager.annotationParser.parse(FISH_COMMANDS);
         commandManager.annotationParser.parse(SNOW_COMMANDS);
         commandManager.annotationParser.parse(DROPPER_COMMANDS);
+        commandManager.annotationParser.parse(PARKOUR_COMMANDS);
     }
 }

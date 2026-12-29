@@ -77,4 +77,5 @@ public class LangConfig implements IConfigManage {
     public String snowGamingInfo;
 
     public String dropperGameNotFound;
+    public String parkourGameNotFound;
 }
