@@ -26,7 +26,6 @@ public class LangConfig implements IConfigManage {
     public String rpsReceiverDeny;
     public String rpsSenderDeny;
     public String rpsMenuTitle;
-    public String rpsFrameDisplay;
     public String rpsStoneDisplay;
     public String rpsPaperDisplay;
     public String rpsScissorsDisplay;
@@ -76,4 +75,6 @@ public class LangConfig implements IConfigManage {
     public String snowReceiverDeny;
     public String snowSenderDeny;
     public String snowGamingInfo;
+
+    public String dropperGameNotFound;
 }

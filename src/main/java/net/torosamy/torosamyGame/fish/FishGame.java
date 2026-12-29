@@ -91,7 +91,19 @@ public class FishGame extends BukkitRunnable {
         TorosamyCoreAPI.runScripts(receiver, ConfigUtil.mainConfig.fishWinCommands);
         TorosamyCoreAPI.runScripts(sender, ConfigUtil.mainConfig.fishLoseCommands);
     }
+
+    public boolean isReceiver(String name) {
+        return receiver.getName().equals(name);
+    }
+
+    public boolean isSender(String name) {
+        return sender.getName().equals(name);
+    }
     
+    public int getSecond() {
+        return this.second;
+    }
+
     @Override
     public void run() {
         if (!this.sender.isOnline() || !this.receiver.isOnline()) {

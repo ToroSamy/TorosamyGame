@@ -74,3 +74,5 @@ snow-receiver-cancel: "&b[服务器娘]&a玩家 &e%player_name%&a 向您发起�
 snow-sender-expired: "&b[服务器娘]&a您向玩家 &e%player_name%&a 发起的打雪仗请求已过期"
 snow-receiver-expired: "&b[服务器娘]&a玩家 &e%player_name%&a 向您发起的打雪仗请求已过期"
 snow-gaming-info: "&a打雪仗剩余 &e%duration%&a 秒结束.本场比赛你已击中对方 &e%score%&a 次"
+
+dropper-game-not-found: "&b[服务器娘]&c尚未查询到对应的心跳水立方游戏比赛"

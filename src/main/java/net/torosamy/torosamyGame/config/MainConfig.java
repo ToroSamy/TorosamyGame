@@ -1,6 +1,9 @@
 package net.torosamy.torosamyGame.config;
 
 import net.torosamy.torosamyCore.config.IConfigManage;
+import net.torosamy.torosamyCore.script.ScriptOption;
+import org.bukkit.Location;
+
 
 import java.util.List;
 
@@ -23,4 +26,13 @@ public class MainConfig implements IConfigManage {
     public List<String> snowTieCommands;
     public List<String> snowWinCommands;
     public List<String> snowLoseCommands;
+
+    public Dropper dropper = new Dropper();
+    public class Dropper implements IConfigManage {
+        public Location startLocation;
+        public ScriptOption startCommands;
+        public ScriptOption endCommands;
+        public ScriptOption retryCommands;
+        public ScriptOption cancelCommands;
+    }
 }

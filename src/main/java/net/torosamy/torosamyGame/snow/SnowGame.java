@@ -69,6 +69,20 @@ public class SnowGame extends BukkitRunnable {
         }
     }
 
+
+    public boolean isReceiver(String name) {
+        return receiver.getName().equals(name);
+    }
+
+    public boolean isSender(String name) {
+        return sender.getName().equals(name);
+    }
+
+    public int getSecond() {
+        return this.second;
+    }
+
+
     public boolean isMember(String username) {
         return this.sender.getName().equals(username) || this.receiver.getName().equals(username);
     }

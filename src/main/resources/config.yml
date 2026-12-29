@@ -25,3 +25,24 @@ snow-win-commands:
   - "[message] &b[服务器娘]&a你赢了"
 snow-lose-commands:
   - "[message] &b[服务器娘]&a你输了"
+
+dropper:
+  start-location:
+    x: 305.5
+    y: 150.0
+    z: -423.5
+    yaw: 0.0
+    pitch: 0.0
+    world: lobby
+  start-commands:
+    scripts:
+      - '[player] game dropper retry'
+  retry-commands:
+    scripts:
+      - '[action_bar] &a输入 &e/game dropper cancel &a可以退出游戏哦'
+  end-commands:
+    scripts:
+      - '[message] &b[服务器娘]&a恭喜用时&e %game-dropper_duration% &a秒完成心跳水立方'
+  cancel-commands:
+    scripts:
+      - '[message] &b[服务器娘]&a成功退出心跳水立方游戏挑战'
